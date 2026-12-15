@@ -314,3 +314,87 @@
 |---|---|---|---|
 | Canvas 3개 분리 | 7 | 13 | 16 |
 | Static + Dynamic | 5 | 11 | 15 |
+
+| 에셋 | 생성 도구 (모델) | 생성일 | 프롬프트 | 원본 파일 | 이용약관 |
+|---|---|---|---|---|---|
+| player_knight | ChatGPT | 2026. 12. 16. | 2번 | `_Raw/769c33cd-218e-4b22-8c0a-b5abf1838d7f.png` | https://openai.com/ko-KR/policies/row-terms-of-use/ |
+| enemy_slime | ChatGPT | 2026. 12. 16. | 3번 | `_Raw/2626a3dc-f80a-44ff-826e-fbd7f594a93f.png` | player_knight와 동일 |
+| projectile_orb | ChatGPT | 2026. 12. 16. | 4번 | `_Raw/2fad3031-e19b-4ae1-b1f0-009110ef64ac.png` | player_knight와 동일 |
+| icon 시트 A | ChatGPT | 2026. 12. 16. | 5번 | `_Raw/905ef851-ddc9-445b-9523-c033f1514ccf.png` | player_knight와 동일 |
+| icon 시트 B | ChatGPT | 2026. 12. 16. | 6번 | `_Raw/554a43b1-0134-461f-8b2d-95d051ef4a37` | player_knight와 동일 |
+
+<table>
+  <tr>
+    <th colspan="5" width="1200">에디터 성능 측정 (0~11초)</th>
+  </tr>
+  <tr>
+    <th width="20%">구분</th>
+    <th width="20%">DrawCalls</th>
+    <th width="20%">SetPass</th>
+    <th width="20%">Tris</th>
+    <th width="20%">FPS</th>
+  </tr>
+  <tr>
+    <td>기존 에셋 1회</td>
+    <td>12.86</td>
+    <td>16.00</td>
+    <td>5774.95</td>
+    <td>814.19</td>
+  </tr>
+  <tr>
+    <td>기존 에셋 2회</td>
+    <td>12.91</td>
+    <td>16.00</td>
+    <td>8387.00</td>
+    <td>832.66</td>
+  </tr>
+  <tr>
+    <td>AI 에셋 1회</td>
+    <td>13.00</td>
+    <td>16.00</td>
+    <td>8387.45</td>
+    <td>855.63</td>
+  </tr>
+  <tr>
+    <td>AI 에셋 2회</td>
+    <td>12.59</td>
+    <td>15.27</td>
+    <td>8004.09</td>
+    <td>855.92</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th colspan="3" width="1200">브라우저 성능 측정</th>
+  </tr>
+  <tr>
+    <th width="33.33%">항목</th>
+    <th width="33.33%">기존</th>
+    <th width="33.33%">AI</th>
+  </tr>
+  <tr>
+    <td>로딩 (s)</td>
+    <td>220 ms</td>
+    <td>215 ms</td>
+  </tr>
+  <tr>
+    <td>전송량 (MB)</td>
+    <td>71.5MB</td>
+    <td>71.5MB</td>
+  </tr>
+  <tr>
+    <td>FPS</td>
+    <td>60.0</td>
+    <td>60.0</td>
+  </tr>
+  <tr>
+    <td>p95 (ms)</td>
+    <td>43.50 ms</td>
+    <td>44.90 ms</td>
+  </tr>
+  <tr>
+    <td colspan="3"><img src="screenshots/스크린샷 2026-12-16 012212.png" width="400"></td>
+    <td colspan="3"><img src="screenshots/스크린샷 2026-12-16 022209.png" width="400"></td>
+  </tr>
+</table>
