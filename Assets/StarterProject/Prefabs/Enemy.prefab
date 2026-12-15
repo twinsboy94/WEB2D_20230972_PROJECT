@@ -86,7 +86,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 1f35cda60ae760f4bbc867d1a6135e99, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 19c4e7441db6ec743854e82d35f7483d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -190,7 +190,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitReceiver
   flashDuration: 0.12
-  flashColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &4517732094978968250
 MonoBehaviour:
   m_ObjectHideFlags: 0
