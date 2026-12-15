@@ -18,3 +18,195 @@
     <td>Player와 EnemySpawner의 Scale을 2로 조정해보니 이번에는 적과 플레이어와 함께 플레이어에 포함돼 있는 projectile도 함께 커졌다. PPU를 조정하는 방법과 다르게 Scale을 조정하면 적용 범위도 달라지는 것으로 보인다.</td>
   </tr>
 </table>
+
+<table>
+  <tr>
+    <th colspan="3" width=1200px>3주차 SRP Batcher</th>
+  </tr>
+  <tr>
+    <th width=50%>조건</th>
+    <th width=25%>Draw Calls</th>
+    <th width=25%>SetPass Calls</th>
+  </tr>
+  <tr>
+    <td>SRP Batcher ON (기본값)</td>
+    <td>5에서 시작, 오브젝트 추가에 따라 변동</td>
+    <td>6</td>
+  </tr>
+    <tr>
+    <td>SRP Batcher OFF</td>
+    <td>6 / 7(총 발사 시)</td>
+    <td>7 / 8(총 발사 시)</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th colspan="4" width=1200px>Draw call (SRP Batcher 비활성화)
+</th>
+  </tr>
+  <tr>
+    <th width=20%>mode</th>
+    <th width=20%>텍스처</th>
+    <th width=30%>Draw Calls</th>
+    <th width=30%>SetPass</th>
+  </tr>
+  <tr>
+    <td>single</td>
+    <td>1</td>
+    <td>2</td>
+    <td>2</td>
+  </tr>
+  <tr>
+    <td>random</td>
+    <td>37</td>
+    <td>38 (37 instances)</td>
+    <td>38</td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <th colspan="4" width=1200px>Draw call (SRP Batcher 활성화)
+</th>
+  </tr>
+  <tr>
+    <th width=20%>mode</th>
+    <th width=20%>텍스처</th>
+    <th width=30%>Draw Calls</th>
+    <th width=30%>SetPass</th>
+  </tr>
+  <tr>
+    <td>single</td>
+    <td>1</td>
+    <td>51 (50 instances)</td>
+    <td>2</td>
+  </tr>
+  <tr>
+    <td>random</td>
+    <td>37</td>
+    <td>51 (50 instances)</td>
+    <td>2</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th colspan="4" width=1200px>3주차 Sprite Atlas</th>
+</th>
+  </tr>
+  <tr>
+    <th width=25%>항목</th>
+    <th width=25%>Atlas 전</th>
+    <th width=25%>Atlas 후</th>
+    <th width=25%>변화</th>
+  </tr>
+  <tr>
+    <td>Draw Calls</td>
+    <td>38</td>
+    <td>2</td>
+    <td>큰 폭으로 감소</td>
+  </tr>
+  <tr>
+    <td>SetPass Calls</td>
+    <td>38</td>
+    <td>2</td>
+    <td>큰 폭으로 감소</td>
+  </tr>
+  <tr>
+    <td>참조 텍스처 수</td>
+    <td>37</td>
+    <td>1</td>
+    <td>참조 텍스처가 통합됨</td>
+  </tr>
+  <tr>
+    <td>텍스처 메모리</td>
+    <td>457KB</td>
+    <td>2048KB</td>
+    <td>메모리 증가</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th colspan="6" width="1200">성능 측정 기록표</th>
+  </tr>
+  <tr>
+    <td colspan="2">학번 : 20230972</td>
+    <td colspan="2">이름 : 김명수</td>
+    <td colspan="2">측정 일시 : 2026. 12. 15.</td>
+  </tr>
+  <tr>
+    <th width="25%">조건</th>
+    <th width="15%">Draw Calls</th>
+    <th width="15%">SetPass</th>
+    <th width="15%">텍스처 수</th>
+    <th width="20%">텍스처 메모리</th>
+    <th width="10%">FPS</th>
+  </tr>
+  <tr>
+    <td>SRP ON · Atlas X</td>
+    <td>5001</td>
+    <td>12</td>
+    <td>112</td>
+    <td>1432KB</td>
+    <td>240~302FPS</td>
+  </tr>
+  <tr>
+    <td>SRP ON · Atlas ✓</td>
+    <td>5001</td>
+    <td>12</td>
+    <td>1</td>
+    <td>2048KB</td>
+    <td>241~267FPS</td>
+  </tr>
+  <tr>
+    <td>SRP OFF · Atlas X</td>
+    <td>5001</td>
+    <td>5001</td>
+    <td>112</td>
+    <td>1432KB</td>
+    <td>121~147FPS</td>
+  </tr>
+  <tr>
+    <td>SRP OFF · Atlas ✓</td>
+    <td>5001</td>
+    <td>5001</td>
+    <td>1</td>
+    <td>2048KB</td>
+    <td>120~142FPS</td>
+  </tr>
+  <tr>
+    <td colspan="3"><img src="screenshots/스크린샷 2026-12-15 134949.png" width="600"></td>
+    <td colspan="3"><img src="screenshots/스크린샷 2026-12-15 135521.png" width="600"></td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <th colspan="3" width="1200">Frame Debugger 관찰 기록</th>
+  </tr>
+  <tr>
+    <td>학번 : 20230972</td>
+    <td>이름 : 김명수</td>
+    <td>측정 일시 : 2026. 12. 15.</td>
+  </tr>
+  <tr>
+    <th width="20%">항목</th>
+    <th width="40%">SRP ON</th>
+    <th width="40%">SRP OFF</th>
+  </tr>
+  <tr>
+    <td>트리에 보이는 항목</td>
+    <td>SRP Batch</td>
+    <td>Draw Dynamic</td>
+  </tr>
+  <tr>
+    <td>드로우콜 줄 수</td>
+    <td>11</td>
+    <td>50</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td><img src="screenshots/스크린샷 2026-12-15 140819.png" width="400"></td>
+    <td><img src="screenshots/스크린샷 2026-12-15 140838.png" width="400"></td>
+  </tr>
+</table>
