@@ -3,14 +3,14 @@
     <th colspan="3">2주차 문제 풀기</th>
   </tr>
   <tr>
-    <th>Normal</th>
-    <th>PPU 32</th>
-    <th>Scale 2</th>
+    <th width=33%>Normal</th>
+    <th width=33%>PPU 32</th>
+    <th width=33%>Scale 2</th>
   </tr>
   <tr>
-    <td><img src="screenshots/스크린샷 2026-12-15 113407.png" width="300"></td>
-    <td><img src="screenshots/스크린샷 2026-12-15 113926.png" width="300"></td>
-    <td><img src="screenshots/스크린샷 2026-12-15 113642.png" width="300"></td>
+    <td><img src="screenshots/스크린샷 2026-12-15 113407.png" width="400"></td>
+    <td><img src="screenshots/스크린샷 2026-12-15 113926.png" width="400"></td>
+    <td><img src="screenshots/스크린샷 2026-12-15 113642.png" width="400"></td>
   </tr>
   <tr>
     <td>일반 상태</td>
