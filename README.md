@@ -210,3 +210,89 @@
     <td><img src="screenshots/스크린샷 2026-12-15 140838.png" width="400"></td>
   </tr>
 </table>
+
+<table>
+  <tr>
+    <th colspan="8" width="1200">성능 측정 기록표</th>
+  </tr>
+  <tr>
+    <td colspan="8">Game View 해상도 : 1920×1080 / Random Seed : 20260401</td>
+  </tr>
+  <tr>
+    <th width="12.5%">맵</th>
+    <th width="12.5%">렌더 모드</th>
+    <th width="12.5%">텍스처</th>
+    <th width="12.5%">청크컬링</th>
+    <th width="12.5%">DrawCalls</th>
+    <th width="12.5%">SetPass</th>
+    <th width="12.5%">Tris</th>
+    <th width="12.5%">FPS</th>
+  </tr>
+  <tr>
+    <td>100×100</td>
+    <td>Chunk</td>
+    <td>Single</td>
+    <td>Auto</td>
+    <td>2</td>
+    <td>5</td>
+    <td>8,193</td>
+    <td>541.4</td>
+  </tr>
+  <tr>
+    <td>100×100</td>
+    <td>Individual</td>
+    <td>Single</td>
+    <td>Auto</td>
+    <td>1,401</td>
+    <td>10</td>
+    <td>2,801</td>
+    <td>647.7</td>
+  </tr>
+  <tr>
+    <td>100×100</td>
+    <td>Chunk</td>
+    <td>Mixed</td>
+    <td>Auto</td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>100×100</td>
+    <td>Chunk</td>
+    <td>Single</td>
+    <td>Manual</td>
+    <td>2</td>
+    <td>5</td>
+    <td>12,801</td>
+    <td>705.3</td>
+  </tr>
+  <tr>
+    <td>50×50</td>
+    <td>SpriteRenderer</td>
+    <td>Single</td>
+    <td>—</td>
+    <td>1451</td>
+    <td>7</td>
+    <td>2,901</td>
+    <td>507.0</td>
+  </tr>
+  <tr>
+    <td>100×100</td>
+    <td>Chunk</td>
+    <td>Mixed+Atlas</td>
+    <td>Auto</td>
+    <td>2</td>
+    <td>5</td>
+    <td>8,193</td>
+    <td>502.4</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td colspan="2"><img src="screenshots/스크린샷 2026-12-15 225041.png" width="400"></td>
+    <td colspan="2"><img src="screenshots/스크린샷 2026-12-15 225102.png" width="400"></td>
+    <td colspan="2"><img src="screenshots/스크린샷 2026-12-15 230112.png" width="400"></td>
+    <td></td>
+  </tr>
+</table>
