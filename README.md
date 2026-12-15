@@ -539,3 +539,106 @@
     <td colspan="4"><img src="Assets/CG2Week6/Captures/preview_던전_(분할_보색)_040612.png" width="1200"></td>
   </tr>
 </table>
+
+7주차
+| 대상 | 메인 텍스처 (_MainTex) | 보조 텍스처 (Secondary) | 머티리얼 |
+|---|---|---|---|
+| ① 공 (정답 노멀) | lab_sphere.png (64×64) | _NormalMap = lab_sphere_n | Universal Render Pipeline/2D/Sprite-Lit-Default |
+| ② 기사 A 노멀 없음 | lab_knight_flat.png (64×64) | 없음 | Universal Render Pipeline/2D/Sprite-Lit-Default |
+| ③ 기사 B 노멀 있음 | lab_knight.png (64×64) | _NormalMap = lab_knight_n | Universal Render Pipeline/2D/Sprite-Lit-Default |
+| ④ 기사 C sRGB ON | lab_knight_srgb.png (64×64) | _NormalMap = lab_knight_srgb_n | Universal Render Pipeline/2D/Sprite-Lit-Default |
+| ⑤ 벽돌 (밝기 방법) | lab_bricks.png (128×128) | _NormalMap = lab_bricks_n | Universal Render Pipeline/2D/Sprite-Lit-Default |
+
+| 지점 | 색 R, G, B | 방향 X, Y, Z | 뜻 |
+|---|---|---|---|
+| 가운데 | 128, 128, 255 | +0.00, +0.00, +1.00 | 화면 쪽(정면)을 본다 |
+| 왼쪽 끝 | 8, 128, 173 | -0.94, +0.00, +0.36 | 왼쪽을 본다 |
+| 오른쪽 끝 | 246, 128, 173 | +0.93, +0.00, +0.36 | 오른쪽을 본다 |
+| 위쪽 끝 | 128, 246, 173 | +0.00, +0.93, +0.36 | 위를 본다 |
+| 아래쪽 끝 | 128, 8, 173 | +0.00, -0.94, +0.36 | 아래를 본다 |
+| 바깥 (투명) | 128, 128, 255 | +0.00, +0.00, +1.00 | 그림 없음 → 평평한 값 |
+
+| 대상 | 빛 ← : 왼쪽 / 오른쪽 | 빛 → : 왼쪽 / 오른쪽 | 입체감 점수 | 전체 평균 ← / → |
+|---|---|---|---|---|
+| ① 공 (정답 노멀) | 179 / 106 | 103 / 178 | **74.0** | 143 / 140 |
+| ② 기사 A 노멀 없음 | 113 / 100 | 107 / 103 | **4.3** | 106 / 105 |
+| ③ 기사 B 노멀 있음 | 113 / 78 | 92 / 107 | **24.7** | 96 / 99 |
+| ④ 기사 C sRGB ON | 117 / 96 | 54 / 73 | **20.0** | 106 / 63 |
+        입체감 점수 = (빛 ← 일 때 왼−오 − 빛 → 일 때 왼−오) ÷ 2 → 빛을 따라 밝은 면이 얼마나 옮겨 가나
+        ② 노멀 맵 없음도 0이 아닌 이유: 모든 픽셀이 '정면'을 보는 평평한 노멀을 받는다 → 조명에 가까운 픽셀이 조금 더 정면으로 빛을 받는다(기준값)
+        ⑤ 벽돌은 좌우가 같은 반복 무늬라 이 점수로 재지 않는다 → 조명을 끌며 줄눈 모서리가 빛 쪽으로 밝아지는지 눈으로 본다
+        전체 평균 ← / → : 같아야 정상. 한쪽만 어두우면 노멀 맵이 한쪽으로 기울어 있다는 뜻(sRGB 실수)
+        측정 조명: 거리 감쇠 없음(반경 안쪽 = 바깥쪽) · 세기 1 · Normal Map Distance 2.5 · 대상 폭의 1.3배 거리
+        비교 그림: Assets/CG2Week7/Captures/measure1_lab_left_right.png (위 줄 = 빛 ← · 아래 줄 = 빛 →)
+
+#2 노멀 맵 만드는 방법 비교 — 세 방법 모두 세기 6 · 경사 12px · 디테일 0.2
+| 그림 | 방법 | 평균 기울기 | 울퉁불퉁 (안쪽 30° 넘게 기운 픽셀) | 빛 ← 일 때 왼쪽 − 오른쪽 (캐릭터만) |
+|---|---|---|---|---|
+| 플레이어 | 밝기 | 43° | 74% | -4 |
+| 플레이어 | 외곽 | 24° | 8% | +8 |
+| 플레이어 | 혼합 | 30° | 22% | +8 |
+| 적 | 밝기 | 19° | 31% | +11 |
+| 적 | 외곽 | 20° | 6% | +19 |
+| 적 | 혼합 | 23° | 18% | +21 |
+| 벽 타일 | 밝기 | 14° | 19% | — |
+| 벽 타일 | 외곽 | 0° | 0% | — |
+| 벽 타일 | 혼합 | 3° | 0% | — |
+        평균 기울기: 표면이 정면에서 평균 몇 도 기울었나 · 울퉁불퉁: 안쪽 픽셀 중 30° 넘게 기운 비율 · 왼쪽 − 오른쪽: 미리보기 명암 차(클수록 입체적)
+        비교 그림: Assets/CG2Week7/Captures/method_769c33cd-218e-4b22-8c0a-b5abf1838d7f_player.png, Assets/CG2Week7/Captures/method_2626a3dc-f80a-44ff-826e-fbd7f594a93f_enemy.png, Assets/CG2Week7/Captures/method_tile_wall_32.png  (줄 = 밝기 · 외곽 · 혼합, 칸 = 원본 · 노멀 맵 · 빛 ← · 빛 →)
+
+| 그림 | 스프라이트 | 보조 텍스처 이름 | 노멀 맵 | 판정 |
+|---|---|---|---|---|
+| 플레이어 | 769c33cd-218e-4b22-8c0a-b5abf1838d7f_player.png | _NormalMap | 769c33cd-218e-4b22-8c0a-b5abf1838d7f_player_n.png | ✓ |
+| 적 | 2626a3dc-f80a-44ff-826e-fbd7f594a93f_enemy.png | _NormalMap | 2626a3dc-f80a-44ff-826e-fbd7f594a93f_enemy_n.png | ✓ |
+| 투사체 | 2fad3031-e19b-4ae1-b1f0-009110ef64ac_projectile.png | _NormalMap | 2fad3031-e19b-4ae1-b1f0-009110ef64ac_projectile_n.png | ✓ |
+| 벽 타일 | tile_wall_32.png | _NormalMap | tile_wall_32_n.png | ✓ |
+| 바닥 타일 | tile_ground_32.png | _NormalMap | tile_ground_32_n.png | ✓ |
+
+#3-1 입체감 — 측정 조명(거리 감쇠 없음 · 세기 1 · Distance 1)을 대상 왼쪽/오른쪽 1.3유닛에 두고 잰 밝기
+| 대상 | 조명 설정 | 빛 ← : 왼쪽 / 오른쪽 | 빛 → : 왼쪽 / 오른쪽 | 입체감 점수 |
+|---|---|---|---|---|
+| 플레이어 | Disabled (노멀 맵 무시) | 118 / 134 | 118 / 134 | **0.0** |
+| 플레이어 | Accurate (노멀 맵 사용) | 101 / 94 | 78 / 112 | **20.5** |
+| 적 (가장 가까운) | Disabled (노멀 맵 무시) | 133 / 128 | 133 / 128 | **0.0** |
+| 적 (가장 가까운) | Accurate (노멀 맵 사용) | 115 / 92 | 95 / 110 | **19.1** |
+
+#3-2 비용 — 테스트 조명 하나 (Stats 창과 같은 값)
+| 조건 | DrawCalls | SetPass | 렌더 텍스처 수 | 렌더 텍스처 메모리 |
+|---|---|---|---|---|
+| ⓐ 테스트 조명 없음 | 10 | 15 | 23 | 66.0 MB |
+| ⓑ 조명 · Normal Maps Disabled | 12 | 17 | 23 | 66.0 MB |
+| ⓒ 조명 · Fast | 16 | 19 | 26 | 67.7 MB |
+| ⓓ 조명 · Accurate | 16 | 19 | 26 | 67.7 MB |
+
+#3-3 텍스처 메모리 — 노멀 맵 파일
+| 그림 | 원본 (크기 · 포맷 · 메모리) | 노멀 맵 (포맷 · 메모리) |
+|---|---|---|
+| 플레이어 | 64×64 · RGBA32 · 16 KB | RGB24 · 12 KB |
+| 적 | 48×48 · RGBA32 · 9 KB | RGB24 · 6.8 KB |
+| 투사체 | 24×24 · RGBA32 · 2.3 KB | RGB24 · 1.7 KB |
+| 벽 타일 | 128×128 · RGBA32 · 64 KB | RGBA32 · 64 KB |
+| 바닥 타일 | 256×64 · RGBA32 · 64 KB | RGBA32 · 64 KB |
+| 합계 | 155.3 KB | **+148.4 KB** |
+
+| 측정 | 적을 값 |
+|---|---|
+| #1 실험 씬 | 기사 A: 4.3 / 기사 B: 24.7 / 기사 C: 20.0 |
+| #1 전체 평균 (빛 ← / →) | 기사 A: 106 / 105, 기사 B: 96 / 99, 기사 C: 106 / 63 |
+| #3-1 플레이어 | Disabled: 0.0 / Accurate: 20.5 |
+| #3-2 비용 ⓑ | DrawCalls: 12 / SetPass: 17 / 메모리: 66.0 MB |
+| #3-2 비용 ⓓ | DrawCalls: 16 / SetPass: 19 / 메모리: 67.7 MB |
+| 차이 (ⓓ − ⓑ) | DrawCalls: +4 / SetPass: +2 / 메모리: +1.7 MB |
+
+<table>
+  <tr>
+    <th colspan="3" width="1200px">스크린샷</th>
+  </tr>
+  <tr>
+    <td width="33%"><img src="Assets/CG2Week7/Captures/measure1_lab_left_right.png" width="400"></td>
+    <td width="33%"><img src="Assets/CG2Week7/Captures/method_tile_wall_32.png" width="400"></td>
+    <td width="33%"><img src="Assets/CG2Week7/Captures/week7_normalmap_before_after.png" width="400"></td>
+  </tr>
+  <tr>
+    <td colspan="3"><img src="screenshots/녹음 2026-12-16 050308.gif" width="800"></td>
+  </tr>
+</table>
