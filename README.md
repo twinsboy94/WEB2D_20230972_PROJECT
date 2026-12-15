@@ -395,6 +395,8 @@
   </tr>
   <tr>
     <td colspan="3"><img src="screenshots/스크린샷 2026-12-16 012212.png" width="400"></td>
+  </tr>
+  <tr>
     <td colspan="3"><img src="screenshots/스크린샷 2026-12-16 022209.png" width="400"></td>
   </tr>
 </table>
