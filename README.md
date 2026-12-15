@@ -8,9 +8,9 @@
     <th>Scale 2</th>
   </tr>
   <tr>
-    <td><img src="screenshots/스크린샷 2026-12-15 113407.png" width="400"></td>
-    <td><img src="screenshots/스크린샷 2026-12-15 113926.png" width="400"></td>
-    <td><img src="screenshots/스크린샷 2026-12-15 113642.png" width="400"></td>
+    <td><img src="screenshots/스크린샷 2026-12-15 113407.png" width="300"></td>
+    <td><img src="screenshots/스크린샷 2026-12-15 113926.png" width="300"></td>
+    <td><img src="screenshots/스크린샷 2026-12-15 113642.png" width="300"></td>
   </tr>
   <tr>
     <td>일반 상태</td>
