@@ -636,9 +636,9 @@
   <tr>
     <td width="33%"><img src="Assets/CG2Week7/Captures/measure1_lab_left_right.png" width="400"></td>
     <td width="33%"><img src="Assets/CG2Week7/Captures/method_tile_wall_32.png" width="400"></td>
-    <td width="33%"><img src="Assets/CG2Week7/Captures/week7_normalmap_before_after.png" width="300"></td>
+    <td width="33%"><img src="Assets/CG2Week7/Captures/week7_normalmap_before_after.png" width="400"></td>
   </tr>
   <tr>
-    <td colspan="3"><img src="screenshots/녹음 2026-12-16 050308.gif" width="1200"></td>
+    <td colspan="3"><img src="screenshots/녹음 2026-12-16 050308.gif" width="800"></td>
   </tr>
 </table>
