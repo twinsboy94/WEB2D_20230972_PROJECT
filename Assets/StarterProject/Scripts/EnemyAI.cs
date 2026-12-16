@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -6,6 +7,9 @@ public class EnemyAI : MonoBehaviour
 {
     [SerializeField] float moveSpeed = 2.5f, attackRange = 0.9f, attackDamage = 10f, attackCooldown = 1f;
     [SerializeField] int expDrop = 10;
+    [SerializeField] float dissolveDuration = 0.8f;
+    Material _mat; ObjectPool _pool;
+    static readonly int DID = Shader.PropertyToID("_DissolveAmount");
 
     Rigidbody2D _rb; SpriteRenderer _sr; Animator _anim; Health _health;
     Transform _player; float _at; Vector2 _dir;
@@ -24,6 +28,18 @@ public class EnemyAI : MonoBehaviour
         _rb.gravityScale  = 0f;
         _rb.constraints   = RigidbodyConstraints2D.FreezeRotation;
         if (_health != null) _health.onDeath.AddListener(OnDeath);
+        _mat = _sr.material; // 복사본
+        _pool = GetComponentInParent<ObjectPool>();
+    }
+
+    void OnEnable(){
+        if (_mat) _mat.SetFloat(DID, 0f);
+        if (_rb) _rb.simulated = true;
+    }
+
+    void OnDestroy()
+    {
+        if (_mat) Destroy(_mat);
     }
 
     void Start()
@@ -70,8 +86,20 @@ public class EnemyAI : MonoBehaviour
     void OnDeath()
     {
         _rb.linearVelocity = Vector2.zero;
+        _rb.simulated = false;
         GameManager.Instance?.AddExp(expDrop);
-        gameObject.SetActive(false);
+        StartCoroutine(Dissolve());
+    }
+
+    IEnumerator Dissolve()
+    {
+        for (float t = 0; t < dissolveDuration; t += Time.deltaTime) {
+            _mat.SetFloat(DID, t / dissolveDuration);
+            yield return null;
+        }
+        _mat.SetFloat(DID, 1f);
+        if (_pool) _pool.Return(gameObject);
+        else gameObject.SetActive(false);
     }
 
     public void SetMoveSpeed(float s) => moveSpeed = s;
