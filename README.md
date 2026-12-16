@@ -900,6 +900,17 @@
         [스크립트] ✓ HitReceiver → _FlashAmount  ✓ 머티리얼 복사본 · OnDestroy에서 지움
         [측정]     ✓ #1  ✓ #2  ✓ #3  ✓ #4  ✓ #5  ✓ #6
                    ✓ 피격 신호 → 그림 99.8% 변화 (전: 0.0%)
+
+<table>
+  <tr>
+    <th colspan="3" width="1200px">사진</th>
+  </tr>
+  <tr>
+    <td width="33%"><img src="Assets/CG2Week10/Captures/week10_hit_before_after.png" width="300"></td>
+    <td width="33%"><img src="screenshots/스크린샷 2026-12-16 150303.png" width="300"></td>
+    <td width="33%"><img src="screenshots/녹음 2026-12-16 150640.gif" width="300"></td>
+  </tr>
+</table>
                    ✓ 게임이 멈춰도 플래시가 0으로 돌아온다
                    ✓ 노멀 맵 유지 20.0 → 14.5
         체크포인트: 인게임 스크립트의 트리거 신호에 의해 GPU 단에서 실시간으로 흰색 깜빡임 피격 연출이 수행되는가?
