@@ -8,16 +8,18 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] float moveSpeed = 2.5f, attackRange = 0.9f, attackDamage = 10f, attackCooldown = 1f;
     [SerializeField] int expDrop = 10;
     [SerializeField] float dissolveDuration = 0.8f;
-    Material _mat; ObjectPool _pool;
-    static readonly int DID = Shader.PropertyToID("_DissolveAmount");
+    [SerializeField] GameObject deathFx;
 
+    Material _mat; ObjectPool _pool;
     Rigidbody2D _rb; SpriteRenderer _sr; Animator _anim; Health _health;
     Transform _player; float _at; Vector2 _dir;
+    ParticleSystem _embers;
 
     static readonly int HX = Animator.StringToHash("MoveX"),
                         HY = Animator.StringToHash("MoveY"),
                         HS = Animator.StringToHash("Speed"),
                         HM = Animator.StringToHash("IsMoving");
+    static readonly int DID = Shader.PropertyToID("_DissolveAmound");
 
     void Awake()
     {
@@ -25,6 +27,7 @@ public class EnemyAI : MonoBehaviour
         _sr    = GetComponent<SpriteRenderer>();
         _anim  = GetComponent<Animator>();
         _health= GetComponent<Health>();
+        _embers= GetComponentInChildren<ParticleSystem>(true);
         _rb.gravityScale  = 0f;
         _rb.constraints   = RigidbodyConstraints2D.FreezeRotation;
         if (_health != null) _health.onDeath.AddListener(OnDeath);
@@ -35,6 +38,7 @@ public class EnemyAI : MonoBehaviour
     void OnEnable(){
         if (_mat) _mat.SetFloat(DID, 0f);
         if (_rb) _rb.simulated = true;
+        if (_embers != null) _embers.Clear();
     }
 
     void OnDestroy()
@@ -89,6 +93,7 @@ public class EnemyAI : MonoBehaviour
         _rb.simulated = false;
         GameManager.Instance?.AddExp(expDrop);
         StartCoroutine(Dissolve());
+        if (_embers != null) _embers.Play();
     }
 
     IEnumerator Dissolve()
@@ -100,6 +105,7 @@ public class EnemyAI : MonoBehaviour
         _mat.SetFloat(DID, 1f);
         if (_pool) _pool.Return(gameObject);
         else gameObject.SetActive(false);
+        _embers.Stop(); Instantiate(deathFx, transform.position, Quaternion.identity);
     }
 
     public void SetMoveSpeed(float s) => moveSpeed = s;
