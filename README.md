@@ -797,3 +797,120 @@
     <td width="50%"><img src="screenshots/녹음 2026-12-16 064158.gif" width="400"></td>
   </tr>
 </table>
+
+[측정] #1 지금의 피격 플래시 — 가장 가까운 적 · HitReceiver.OnHit() 호출 · 게임 정지
+| 항목 | 맞기 전 | 맞은 직후 |
+|---|---|---|
+| SpriteRenderer.color | (1, 1, 1) | (1, 1, 1) |
+| 그림 안 평균 밝기 (0~255) | 62 | 62 |
+| 그림 안에서 30 이상 바뀐 픽셀 | — | **0.0%** |
+        읽는 법: SpriteRenderer.color는 원래 색에 곱하는 값이다. 흰색(1, 1, 1)을 곱하면 아무것도 바뀌지 않는다
+        ── 다음 ── Stop → (직접) Sprite Lit Shader Graph 만들기 → 1-2
+
+[검증] 2-1 그래프 속성 — 셰이더가 실제로 가진 이름
+| 항목 | 값 | 판정 |
+|---|---|---|
+| 스프라이트 그림 _MainTex | 있음 | ✓ |
+| 플래시 양 _FlashAmount | Range 0~1 · 기본 0 | ✓ |
+| 플래시 색 _FlashColor | Color | ✓ |
+| 플래시 색 Mode | Default | ℹ 3단계에서 HDR로 바꾼다 |
+| 노멀 맵 _NormalMap | 없음 | ℹ 3단계에서 넣는다 — 없으면 7주차 입체감이 사라진다 |
+        셰이더 속성 전체: _MainTex, _FlashColor, _FlashAmount
+        ── 다음 ── Play → 2-2
+
+[측정] #2 Lerp 검사 — 측정용 스프라이트 · 다른 조명 없음 · 캐릭터 전역 조명 흰색 1 · FlashColor 흰색
+| 검사 | 값 | 판정 |
+|---|---|---|
+| FlashAmount 0 = 원래 그림인가 (기본 머티리얼과 밝기 차) | 0.0 | ✓ |
+| 그림 바깥이 칠해진 비율 (FlashAmount 1) | 0.0% | ✓ |
+| FlashAmount (T) | 화면 값 (0~255) | 측정 (Linear 밝기) | Lerp 계산 | 차이 |
+|---|---|---|---|---|
+| 0.00 | 121 | 0.300 | 0.300 | 0.000 |
+| 0.25 | 179 | 0.476 | 0.475 | +0.001 |
+| 0.50 | 210 | 0.651 | 0.650 | +0.001 |
+| 0.75 | 234 | 0.825 | 0.825 | 0.000 |
+| 1.00 | 255 | 1.000 | 1.000 | 0.000 |
+        Linear 밝기 = 픽셀마다 화면 값을 Linear(0~1)로 바꿔 평균한 값. Lerp 계산 = lerp(T=0 값, T=1 값, T). 셰이더는 Linear 값으로 섞는다
+        ── 다음 ── Stop → 3단계
+
+[측정] #3 어두운 곳의 플래시 — 측정용 적 그림 3곳 · FlashAmount 1 · 그림 안 평균 밝기 (0~255)
+| 자리 | 플래시 없음 | 흰색 (Intensity 0) | Intensity 1 | Intensity 2 |
+|---|---|---|---|---|
+| 횃불 옆 (밝은 곳) | 135 | 252 | 255 | **255** |
+| 기둥 그늘 | 79 | 171 | 255 | **255** |
+| 조명 밖 (어두운 곳) | 54 | 121 | 240 | **255** |
+        읽는 법: Sprite Lit은 Base Color에 조명을 곱한다. 흰색(1)도 어두운 곳에서는 회색이 된다. 1보다 큰 HDR 색을 주면 어두운 곳에서도 하얗다
+        ── 다음 ── Stop → 3단계 (직접) FlashColor Mode = HDR · 노멀 맵 노드
+
+[검증] 4-1 머티리얼
+| 항목 | 값 | 판정 |
+|---|---|---|
+| 파일 | Assets/CG2Week10/Materials/M_HitFlash.mat | ✓ |
+| Shader | Shader Graphs/SG_HitFlash | ✓ |
+| Flash Color | (1, 1, 1) · Intensity 0 | ⚠ HDR 색 창에서 흰색 · Intensity 2 (어두운 곳에서도 하얗게 — 측정 #3) |
+| Flash Amount | 0 | ✓ |
+        ── 다음 ── 4-2
+
+[실습] 4-2 머티리얼 적용 — Sprite-Lit-Default → M_HitFlash
+| 대상 | 바꾼 수 |
+|---|---|
+| Enemy 프리팹 | 1 |
+| 씬의 Player · Enemy | 1 |
+        모두 같은 머티리얼 하나를 함께 쓴다(공유). 적마다 다른 값은 5단계에서 스크립트가 넣는다
+        ── 다음 ── Play → 4-3
+
+[측정] #4 머티리얼 바꾸기 전후 — 같은 프레임 · 게임 정지 · Player와 Enemy 전부
+| 머티리얼 | DrawCalls | SetPass |
+|---|---|---|
+| Sprite-Lit-Default (전) | 55 | 106 |
+| M_HitFlash (후) | 55 | 106 |
+| 노멀 맵 반응 (7주차 입체감 점수 · 측정 조명 좌우) | 점수 |
+|---|---|
+| Sprite-Lit-Default | 20.0 |
+| M_HitFlash | **14.5** |
+        ✓ 7주차 노멀 맵 반응이 그대로다
+        ── 다음 ── Stop → 5단계 (직접) HitReceiver 고치기
+
+[측정] #5 피격 신호 → GPU 플래시 — 가장 가까운 적 · HitReceiver.OnHit()
+| 항목 | 값 |
+|---|---|
+| 신호 직후 _FlashAmount | 1.00 |
+| 그림 안 평균 밝기 맞기 전 → 직후 | 114 → 255 |
+| 그림 안에서 30 이상 바뀐 픽셀 | **99.8%** (측정 #1: 0.0%) |
+| 게임이 멈춘 상태에서 0으로 돌아오기까지 | 약 119 ms · 40프레임 (프레임 수는 PC 속도에 따라 다르다) |
+| 프레임마다 _FlashAmount | 0.97 → 0.94 → 0.92 → 0.90 → 0.87 → 0.85 → 0.83 → 0.81 → 0.79 → 0.76 → 0.73 → 0.71 |
+        읽는 법: 스크립트는 숫자 하나(_FlashAmount)만 바꾼다. 색을 섞는 계산은 GPU가 픽셀마다 한다
+        ── 다음 ── 5-2
+
+[측정] #6 적 20마리 — 값 넣는 방법별 비용 · 방향 있는 조명 끔 · 게임 정지
+| 방법 | DrawCalls | SetPass | SRP Batcher 호출 | 새로 생긴 머티리얼 |
+|---|---|---|---|---|
+| ⓐ Sprite-Lit-Default 공유 | 27 | 16 | 20 | 0 |
+| ⓑ M_HitFlash 공유 | 27 | 16 | 20 | 0 |
+| ⓒ 한 마리만 피격 중 (MaterialPropertyBlock) | 27 | 17 | 19 | 0 |
+| ⓓ 20마리 모두 MaterialPropertyBlock | 10 | 16 | 2 | 0 |
+| ⓔ 20마리 모두 .material 복제 | 27 | 16 | 20 | 20 |
+        읽는 법: .material은 렌더러마다 머티리얼을 복사한다. MaterialPropertyBlock은 복사 없이 값만 얹는다
+        ── 다음 ── 5-3
+
+[검증] 10주차 체크포인트 — 경고 0개
+        [그래프]   ✓ SG_HitFlash 컴파일  ✓ _MainTex · _FlashAmount · _FlashColor
+        [머티리얼] ✓ M_HitFlash  ✓ Flash Color Intensity 2
+        [적용]     ✓ Enemy 프리팹  ✓ Player
+        [스크립트] ✓ HitReceiver → _FlashAmount  ✓ 머티리얼 복사본 · OnDestroy에서 지움
+        [측정]     ✓ #1  ✓ #2  ✓ #3  ✓ #4  ✓ #5  ✓ #6
+                   ✓ 피격 신호 → 그림 99.8% 변화 (전: 0.0%)
+                   ✓ 게임이 멈춰도 플래시가 0으로 돌아온다
+                   ✓ 노멀 맵 유지 20.0 → 14.5
+        체크포인트: 인게임 스크립트의 트리거 신호에 의해 GPU 단에서 실시간으로 흰색 깜빡임 피격 연출이 수행되는가?
+
+<table>
+  <tr>
+    <th colspan="3" width="1200px">사진</th>
+  </tr>
+  <tr>
+    <td width="33%"><img src="Assets/CG2Week10/Captures/week10_hit_before_after.png" width="300"></td>
+    <td width="33%"><img src="screenshots/스크린샷 2026-12-16 150303.png" width="300"></td>
+    <td width="33%"><img src="screenshots/녹음 2026-12-16 150640.gif" width="300"></td>
+  </tr>
+</table>
